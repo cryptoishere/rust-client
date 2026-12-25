@@ -3,6 +3,7 @@ use std::str::FromStr;
 use serde::Deserialize;
 use serde::Serialize;
 
+use crate::api::models::asset::Asset;
 use crate::api::models::timestamp::Timestamp;
 use crate::common::deserialize_as_u64_from_number_or_string;
 
@@ -68,6 +69,8 @@ where
     #[serde(rename = "senderPublicKey")]
     pub sender_public_key: String,
     pub recipient: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub asset: Option<Asset>,
     #[serde(rename = "vendorField")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub vendor_field: Option<String>,
