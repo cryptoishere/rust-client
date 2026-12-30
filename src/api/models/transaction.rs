@@ -29,7 +29,8 @@ where
     pub sender: String,
     #[serde(rename = "senderPublicKey")]
     pub sender_public_key: String,
-    pub recipient: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub recipient: Option<String>,
     pub signature: String,
     pub confirmations: u64,
     #[serde(rename = "vendorField")]
@@ -64,13 +65,15 @@ where
     pub sender: String,
     #[serde(rename = "senderPublicKey")]
     pub sender_public_key: String,
-    pub recipient: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub recipient: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub asset: Option<Asset>,
     pub signature: String,
     pub confirmations: u64,
     #[serde(rename = "vendorField")]
-    pub vendor_field: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vendor_field: Option<String>,
     #[serde(rename = "secondSignature")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub second_signature: Option<String>,
