@@ -43,6 +43,43 @@ where
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
+pub struct TransferTransactionV3<F, A>
+where
+    F: FromStr + Default,
+    <F as FromStr>::Err: Display,
+    A: FromStr + Default,
+    <A as FromStr>::Err: Display,
+{
+    pub id: String,
+    #[serde(rename = "blockId")]
+    pub block_id: String,
+    pub version: u8,
+    pub r#type: u8,
+    #[serde(rename = "typeGroup")]
+    pub type_group: u8,
+    #[serde(deserialize_with = "deserialize_as_u64_from_number_or_string")]
+    pub amount: A,
+    #[serde(deserialize_with = "deserialize_as_u64_from_number_or_string")]
+    pub fee: F,
+    pub sender: String,
+    #[serde(rename = "senderPublicKey")]
+    pub sender_public_key: String,
+    pub recipient: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub asset: Option<Asset>,
+    pub signature: String,
+    pub confirmations: u64,
+    #[serde(rename = "vendorField")]
+    pub vendor_field: String,
+    #[serde(rename = "secondSignature")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub second_signature: Option<String>,
+    pub timestamp: Timestamp,
+    pub nonce: String,
+    pub finalized: bool,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
 pub struct Transaction<F, A>
 where
     F: FromStr + Default,
