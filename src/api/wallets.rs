@@ -5,7 +5,7 @@ use crate::api::models::lock::Lock;
 use crate::api::models::wallet::Wallet;
 use crate::api::Result;
 use crate::http::client::Client;
-use crate::types::models::TransactionU64;
+use crate::types::models::TransferTransactionV3U64;
 
 pub struct Wallets {
     client: Client,
@@ -51,7 +51,7 @@ impl Wallets {
         self.client.get(&endpoint).await
     }
 
-    pub async fn transactions(&mut self, id: &str) -> Result<Vec<TransactionU64>> {
+    pub async fn transactions(&mut self, id: &str) -> Result<Vec<TransferTransactionV3U64>> {
         self.transactions_params(id, Vec::<(String, String)>::new())
             .await
     }
@@ -60,7 +60,7 @@ impl Wallets {
         &mut self,
         id: &str,
         parameters: I,
-    ) -> Result<Vec<TransactionU64>>
+    ) -> Result<Vec<TransferTransactionV3U64>>
     where
         I: IntoIterator,
         I::Item: Borrow<(K, V)>,
@@ -71,7 +71,7 @@ impl Wallets {
         self.client.get_with_params(&endpoint, parameters).await
     }
 
-    pub async fn sent_transactions(&mut self, id: &str) -> Result<Vec<TransactionU64>> {
+    pub async fn sent_transactions(&mut self, id: &str) -> Result<Vec<TransferTransactionV3U64>> {
         self.sent_transactions_params(id, Vec::<(String, String)>::new())
             .await
     }
@@ -80,7 +80,7 @@ impl Wallets {
         &mut self,
         id: &str,
         parameters: I,
-    ) -> Result<Vec<TransactionU64>>
+    ) -> Result<Vec<TransferTransactionV3U64>>
     where
         I: IntoIterator,
         I::Item: Borrow<(K, V)>,
@@ -91,7 +91,7 @@ impl Wallets {
         self.client.get_with_params(&endpoint, parameters).await
     }
 
-    pub async fn received_transactions(&mut self, id: &str) -> Result<Vec<TransactionU64>> {
+    pub async fn received_transactions(&mut self, id: &str) -> Result<Vec<TransferTransactionV3U64>> {
         self.received_transactions_params(id, Vec::<(String, String)>::new())
             .await
     }
@@ -100,7 +100,7 @@ impl Wallets {
         &mut self,
         id: &str,
         parameters: I,
-    ) -> Result<Vec<TransactionU64>>
+    ) -> Result<Vec<TransferTransactionV3U64>>
     where
         I: IntoIterator,
         I::Item: Borrow<(K, V)>,
@@ -111,7 +111,7 @@ impl Wallets {
         self.client.get_with_params(&endpoint, parameters).await
     }
 
-    pub async fn votes(&mut self, id: &str) -> Result<Vec<TransactionU64>> {
+    pub async fn votes(&mut self, id: &str) -> Result<Vec<TransferTransactionV3U64>> {
         let endpoint = format!("wallets/{}/votes", id);
         self.client.get(&endpoint).await
     }

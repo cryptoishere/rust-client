@@ -1,7 +1,7 @@
 use crate::utils::asserts::shared::assert_timestamp_data;
 use arkecosystem_client::api::models::lock::Lock;
 use arkecosystem_client::api::models::transaction::TransactionPostResponse;
-use arkecosystem_client::types::models::{TransactionU64, TransferTransactionU64};
+use arkecosystem_client::types::models::{TransactionU64, TransferTransactionU64, TransferTransactionV3U64};
 use serde_json::Value;
 use std::borrow::Borrow;
 use std::str::FromStr;
@@ -54,7 +54,7 @@ pub fn assert_transfer_transaction_data(actual: TransferTransactionU64, expected
     assert_eq!(actual.nonce, expected["nonce"].as_str().unwrap());
 }
 
-pub fn assert_transaction_data(actual: TransactionU64, expected: &Value) {
+pub fn assert_transaction_data(actual: TransferTransactionV3U64, expected: &Value) {
     assert_eq!(actual.id, expected["id"].as_str().unwrap());
     if let Some(block_id) = actual.block_id {
         assert_eq!(block_id, expected["blockId"].as_str().unwrap());
@@ -172,7 +172,7 @@ pub fn test_transfer_transaction_array(actual: Vec<TransferTransactionU64>, expe
     }
 }
 
-pub fn test_transaction_array(actual: Vec<TransactionU64>, expected: Value) {
+pub fn test_transaction_array(actual: Vec<TransferTransactionV3U64>, expected: Value) {
     for (pos, trx) in actual.iter().enumerate() {
         assert_transaction_data(trx.clone(), &expected["data"][pos]);
     }
